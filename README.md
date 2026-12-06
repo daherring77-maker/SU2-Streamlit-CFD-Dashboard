@@ -1,0 +1,69 @@
+# What It Does
+Turns SU2's powerful but command-line-only CFD solvers into an intuitive web-based application. Design airfoils, run simulations, analyze sensitivities, and deform meshes — all from your browser.
+# Core Capabilities
+Four Solver Modes, One Interface
+Direct (Primal): Solve transonic flow around airfoils with RANS/SA turbulence modeling
+Continuous Adjoint: Compute shape sensitivities via PDE-based adjoint equations
+Discrete Adjoint: Compute shape sensitivities via exact linearization (faster convergence, higher accuracy)
+Mesh Deformation: Apply Hicks-Henne bump functions for smooth, manufacturable shape changes
+# Two Execution Modes
+Full Workflow: One-click execution of the entire pipeline (mesh → primal → adjoint → deform)
+Step-by-Step: Run individual stages independently, inspect intermediate results, and iterate without re-running expensive solves
+## Real-Time Visualization
+Pressure coefficient (Cp) distributions with automatic shock wave detection
+Adjoint sensitivity fields showing exactly where shape changes impact performance
+Deformation analysis comparing original and modified geometries
+Convergence history plots tracking residual evolution
+## Why WSL2?
+# The Performance Advantage
+Running SU2 natively in WSL2 unlocks capabilities Windows can't match:
+- MPI Parallelization: Leverage all CPU cores (tested with 4-core systems) for dramatic speedup
+- Memory Efficiency: Full adjoint solves run smoothly with 16GB RAM
+- Compiler Compatibility: Native GCC toolchain for optimal SU2 compilation
+- Build System: Meson-based compilation with full AD (Automatic Differentiation) support
+# Discrete vs Continuous Adjoint
+The dashboard makes it easy to compare both approaches:
+Metric
+Continuous
+Discrete
+Convergence Rate
+-4 to -6 in 10k iterations
+-10+ in 10k iterations
+Mathematical Basis
+PDE adjoint equations
+Exact primal linearization
+Computational Cost
+Lower memory
+Higher memory (stores primal tape)
+Accuracy
+Good
+Excellent (machine-precision gradients)
+Bottom line: Discrete adjoint converges faster and more accurately for RANS problems, making it the preferred choice for optimization workflows.
+Physics Validation
+The dashboard doesn't just run solvers — it validates results. When optimizing a transonic NACA 0012 at Mach 0.8:
+Cp plots automatically detect the shock wave at x/c ≈ 0.5
+Adjoint sensitivity fields show peak values exactly at the shock location
+This confirms the solver is correctly identifying where shape changes most impact drag
+This is textbook-perfect behavior — the kind of validation that typically requires weeks of manual post-processing.
+Coming Soon
+Documentation Suite
+WSL2 Setup Guide: Complete walkthrough for installing WSL2 on non-C: drives
+Python/Streamlit Environment: Step-by-step virtual environment setup
+SU2 Compilation: Meson + GCC build instructions with MPI and AD support
+Advanced Features
+Gradient-based optimization loop (automated shape improvement)
+Multi-objective optimization (drag minimization with lift constraints)
+3D mesh support
+Cloud deployment via Streamlit Cloud
+Technical Stack
+Backend: SU2 v8.5 (RANS/SA, continuous & discrete adjoint, mesh deformation)
+Frontend: Streamlit (Python web framework)
+Visualization: Plotly (interactive charts)
+Parallelization: OpenMPI
+Build System: Meson + GCC
+Getting Started
+bash
+
+123456789
+The app opens in your browser at http://localhost:8501. Select your airfoil, set flow conditions, and click "Run Full Workflow" — that's it.
+Built for engineers who want professional CFD capabilities without the complexity.
