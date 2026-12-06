@@ -45,7 +45,7 @@ The dashboard doesn't just run solvers — it validates results. When optimizing
 - Cp plots automatically detect the shock wave at x/c ≈ 0.5
 - Adjoint sensitivity fields show peak values exactly at the shock location
 - This confirms the solver is correctly identifying where shape changes most impact drag
-This is textbook-perfect behavior — the kind of validation that typically requires weeks of manual post-processing.
+This is textbook-perfect behaviour — the kind of validation that typically requires weeks of manual post-processing.
 # Coming Soon
 # Documentation Suite
 -WSL2 Setup Guide: Complete walkthrough for installing WSL2 on non-C: drives
