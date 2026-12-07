@@ -9,11 +9,23 @@ Turns SU2's powerful but command-line-only CFD solvers into an intuitive web-bas
 ## Two Execution Modes
 - Full Workflow: One-click execution of the entire pipeline (mesh → primal → adjoint → deform)
 - Step-by-Step: Run individual stages independently, inspect intermediate results, and iterate without re-running expensive solves
+## Intuitive Parameter Control
+All solver parameters are managed through Streamlit forms — grouped, validated, and applied in batches to prevent partial updates and UI flicker. Three dedicated tabs organize the workflow:
+- Common Parameters: Mach number, angle of attack, Reynolds number, CFL, iteration count, convergence criteria
+- Adjoint Configuration: Objective function (DRAG, LIFT, etc.), adjoint-specific settings
+- Deformation Setup: Design variable kind, markers, and Hicks-Henne bump locations
+##Smart Mesh Defaults
+The dashboard ships with sensible presets for the most common use case:
+- Circular farfield mesh (unstructured, O-grid topology)
+- Single airfoil geometry (no multi-element flaps)
+- Boundary layer resolution enabled by default (RANS/SA)
+- 2D analysis only — focused, fast, and pedagogically clear
+These defaults mean new users can run a complete transonic optimization in minutes without touching mesh generation settings. Advanced users can still customize everything through the forms
 ## Real-Time Visualization
-Pressure coefficient (Cp) distributions with automatic shock wave detection
-Adjoint sensitivity fields showing exactly where shape changes impact performance
-Deformation analysis comparing original and modified geometries
-Convergence history plots tracking residual evolution
+- Pressure coefficient (Cp) distributions with automatic shock wave detection
+- Adjoint sensitivity fields showing exactly where shape changes impact performance
+- Deformation analysis comparing original and modified geometries
+- Convergence history plots tracking residual evolution
 # Why WSL2?
 ## The Performance Advantage
 Running SU2 natively in WSL2 unlocks capabilities Windows can't match:
