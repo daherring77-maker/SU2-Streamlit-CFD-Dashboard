@@ -22,12 +22,7 @@ Running SU2 natively in WSL2 unlocks capabilities Windows can't match:
 - Compiler Compatibility: Native GCC toolchain for optimal SU2 compilation
 - Build System: Meson-based compilation with full AD (Automatic Differentiation) support
 ## Discrete vs Continuous Adjoint
-The dashboard makes it easy to compare both approaches:
-Metric	Continuous	Discrete
-Convergence Rate	-4 to -6 in 10k iterations	-10+ in 10k iterations
-Mathematical Basis	PDE adjoint equations	Exact primal linearization
-Computational Cost	Lower memory	Higher memory (stores primal tape)
-Accuracy	Good	Excellent (machine-precision gradients)
+
 <img width="837" height="146" alt="image" src="https://github.com/user-attachments/assets/8cff7028-2413-457d-ac6c-72d7f868e753" />
 
 Bottom line: Discrete adjoint converges faster and more accurately for RANS problems, making it the preferred choice for optimization workflows.
