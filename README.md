@@ -1,14 +1,14 @@
 # What It Does
 Turns SU2's powerful but command-line-only CFD solvers into an intuitive web-based application. Design airfoils, run simulations, analyze sensitivities, and deform meshes — all from your browser.
 # Core Capabilities
-Four Solver Modes, One Interface
-Direct (Primal): Solve transonic flow around airfoils with RANS/SA turbulence modeling
-Continuous Adjoint: Compute shape sensitivities via PDE-based adjoint equations
-Discrete Adjoint: Compute shape sensitivities via exact linearization (faster convergence, higher accuracy)
-Mesh Deformation: Apply Hicks-Henne bump functions for smooth, manufacturable shape changes
-# Two Execution Modes
-Full Workflow: One-click execution of the entire pipeline (mesh → primal → adjoint → deform)
-Step-by-Step: Run individual stages independently, inspect intermediate results, and iterate without re-running expensive solves
+## Four Solver Modes, One Interface
+- Direct (Primal): Solve transonic flow around airfoils with RANS/SA turbulence modeling
+-Continuous Adjoint: Compute shape sensitivities via PDE-based adjoint equations
+- Discrete Adjoint: Compute shape sensitivities via exact linearization (faster convergence, higher accuracy)
+- Mesh Deformation: Apply Hicks-Henne bump functions for smooth, manufacturable shape changes
+## Two Execution Modes
+- Full Workflow: One-click execution of the entire pipeline (mesh → primal → adjoint → deform)
+- Step-by-Step: Run individual stages independently, inspect intermediate results, and iterate without re-running expensive solves
 ## Real-Time Visualization
 Pressure coefficient (Cp) distributions with automatic shock wave detection
 Adjoint sensitivity fields showing exactly where shape changes impact performance
