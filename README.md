@@ -73,20 +73,20 @@ Implementation Status
 - 🔄 Side-by-side comparison of airfoil shapes across iterations
 
 # Documentation Suite
--WSL2 Setup Guide: Complete walkthrough for installing WSL2 on non-C: drives
--Python/Streamlit Environment: Step-by-step virtual environment setup
-SU2 Compilation: Meson + GCC build instructions with MPI and AD support
-Advanced Features
-Gradient-based optimization loop (automated shape improvement)
-Multi-objective optimization (drag minimization with lift constraints)
-3D mesh support
-Cloud deployment via Streamlit Cloud
+- WSL2 Setup Guide: Complete walkthrough for installing WSL2 on non-C: drives
+- Python/Streamlit Environment: Step-by-step virtual environment setup
+- SU2 Compilation: Meson + GCC build instructions with MPI and AD support
+# Advanced Features
+- Gradient-based optimization loop (automated shape improvement)
+- Multi-objective optimization (drag minimization with lift constraints)
+- 3D mesh support
+- Cloud deployment via Streamlit Cloud
 # Technical Stack
-Backend: SU2 v8.5 (RANS/SA, continuous & discrete adjoint, mesh deformation)
-Frontend: Streamlit (Python web framework)
-Visualization: Plotly (interactive charts)
-Parallelization: OpenMPI
-Build System: Meson + GCC
+- Backend: SU2 v8.5 (RANS/SA, continuous & discrete adjoint, mesh deformation)
+- Frontend: Streamlit (Python web framework)
+- Visualization: Plotly (interactive charts)
+- Parallelization: OpenMPI
+- Build System: Meson + GCC
 Getting Started
 bash
 
