@@ -48,11 +48,11 @@ The dashboard doesn't just run solvers — it validates results. When optimizing
 This is textbook-perfect behaviour — the kind of validation that typically requires weeks of manual post-processing.
 # Coming Soon
 
-┌─────────────────────────────────────────────────────────────┐
-│  Iteration 1                                                │
-│  ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌────────┐ │
-│  │ SU2_CFD  │───▶│SU2_CFD_AD│──▶│ SU2_DOT  │───▶│SU2_DEF│ │
-│  │ (Primal) │    │ (Adjoint)│    │(Gradient)│    │(Deform)│ │
+# ┌─────────────────────────────────────────────────────────────┐
+# │  Iteration 1                                                │
+# │  ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌────────┐ │
+# │  │ SU2_CFD  │───▶│SU2_CFD_AD│──▶│ SU2_DOT  │───▶│SU2_DEF│ │
+# │  │ (Primal) │    │ (Adjoint)│    │(Gradient)│    │(Deform)│ │
 │  └──────────┘    └──────────┘    └──────────┘    └────────┘ │
 │       ▲                                               │     │
 │       └───────────────────────────────────────────────┘     │
