@@ -27,7 +27,7 @@ Running SU2 natively in WSL2 unlocks capabilities Windows can't match:
 
 Bottom line: Discrete adjoint converges faster and more accurately for RANS problems, making it the preferred choice for optimization workflows.
 # Physics Validation
-![Shock_Wave](images/pressure-coeff-distr.png) Shock Wave at Mach 0.8
+![Shock_Wave](images/pplot_image2.png) Shock Wave at Mach 0.8
 The dashboard doesn't just run solvers — it validates results. When optimizing a transonic NACA 0012 at Mach 0.8:
 - Cp plots automatically detect the shock wave at x/c ≈ 0.5
 - Adjoint sensitivity fields show peak values exactly at the shock location
