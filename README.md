@@ -47,6 +47,32 @@ The dashboard doesn't just run solvers — it validates results. When optimizing
 - This confirms the solver is correctly identifying where shape changes most impact drag
 This is textbook-perfect behaviour — the kind of validation that typically requires weeks of manual post-processing.
 # Coming Soon
+
+┌─────────────────────────────────────────────────────────────┐
+│  Iteration 1                                                │
+│  ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌────────┐ │
+│  │ SU2_CFD  │───▶│SU2_CFD_AD│──▶│ SU2_DOT  │───▶│SU2_DEF│ │
+│  │ (Primal) │    │ (Adjoint)│    │(Gradient)│    │(Deform)│ │
+│  └──────────┘    └──────────┘    └──────────┘    └────────┘ │
+│       ▲                                               │     │
+│       └───────────────────────────────────────────────┘     │
+│                    New deformed mesh                        │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│  Iteration 2                                                │
+│  ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌────────┐ │
+│  │ SU2_CFD  │───▶│SU2_CFD_AD│──▶│ SU2_DOT  │───▶│SU2_DEF ││
+│  │ (Primal) │    │ (Adjoint)│    │(Gradient)│    │(Deform)│ │
+│  └──────────┘    └──────────┘    └──────────┘    └────────┘ │
+│       ▲                                               │     │
+│       └───────────────────────────────────────────────┘     │
+│                    New deformed mesh                        │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+                         [Repeat until convergence]
 # Documentation Suite
 -WSL2 Setup Guide: Complete walkthrough for installing WSL2 on non-C: drives
 -Python/Streamlit Environment: Step-by-step virtual environment setup
