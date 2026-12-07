@@ -1,5 +1,6 @@
 # What It Does
 Turns SU2's powerful but command-line-only CFD solvers into an intuitive web-based application. Design airfoils, run simulations, analyze sensitivities, and deform meshes — all from your browser.
+![Shock_Wave](images/mach0.8_Pressure.png)
 # Core Capabilities
 ## Four Solver Modes, One Interface
 - Direct (Primal): Solve transonic flow around airfoils with RANS/SA turbulence modeling
