@@ -14,14 +14,14 @@ Pressure coefficient (Cp) distributions with automatic shock wave detection
 Adjoint sensitivity fields showing exactly where shape changes impact performance
 Deformation analysis comparing original and modified geometries
 Convergence history plots tracking residual evolution
-## Why WSL2?
-# The Performance Advantage
+# Why WSL2?
+## The Performance Advantage
 Running SU2 natively in WSL2 unlocks capabilities Windows can't match:
 - MPI Parallelization: Leverage all CPU cores (tested with 4-core systems) for dramatic speedup
 - Memory Efficiency: Full adjoint solves run smoothly with 16GB RAM
 - Compiler Compatibility: Native GCC toolchain for optimal SU2 compilation
 - Build System: Meson-based compilation with full AD (Automatic Differentiation) support
-# Discrete vs Continuous Adjoint
+## Discrete vs Continuous Adjoint
 The dashboard makes it easy to compare both approaches:
 Metric
 Continuous
