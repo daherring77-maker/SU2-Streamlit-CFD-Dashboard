@@ -49,36 +49,11 @@ This is textbook-perfect behaviour — the kind of validation that typically req
 # Optimization Loop (Coming Soon)
 The current dashboard provides all the building blocks for shape optimization. The next major enhancement will automate the iterative optimization loop that transforms this from an analysis tool into a true design system.
 -How It Works
-# ┌─────────────────────────────────────────────────────────────┐
-# │  Iteration 1                                                │
-# │  ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌────────┐ │
-# │  │ SU2_CFD  │───▶│SU2_CFD_AD│──▶│ SU2_DOT  │──▶│SU2_DEF │ │
-# │  │ (Primal) │    │ (Adjoint)│    │(Gradient)│    │(Deform)│ │
-# │  └──────────┘    └──────────┘    └──────────┘    └────────┘ │
-# │       ▲                                               │     │
-# │       └───────────────────────────────────────────────┘     │
-# │                    New deformed mesh                        │
-# └─────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────┐
-│  Iteration 2                                                │
-│  ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌────────┐ │
-│  │ SU2_CFD  │───▶│SU2_CFD_AD│──▶│ SU2_DOT  │───▶│SU2_DEF ││
-│  │ (Primal) │    │ (Adjoint)│    │(Gradient)│    │(Deform)│ │
-│  └──────────┘    └──────────┘    └──────────┘    └────────┘ │
-│       ▲                                               │     │
-│       └───────────────────────────────────────────────┘     │
-│                    New deformed mesh                        │
-└─────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-                         [Repeat until convergence]
 # The Four-Step Cycle
-SU2_CFD (Primal Solve): Compute flow field and objective function (drag, lift, etc.) on the current mesh
-SU2_CFD_AD (Adjoint Solve): Compute shape sensitivities — how much the objective changes if each mesh point moves
-SU2_DOT (Gradient Projection): Project the mesh sensitivities onto the design variables (Hicks-Henne bump amplitudes), computing the optimization gradient
-SU2_DEF (Mesh Deformation): Move the mesh in the direction that reduces the objective, using the design variable updates from SU2_DOT
+- SU2_CFD (Primal Solve): Compute flow field and objective function (drag, lift, etc.) on the current mesh
+- #SU2_CFD_AD (Adjoint Solve): Compute shape sensitivities — how much the objective changes if each mesh point moves
+- SU2_DOT (Gradient Projection): Project the mesh sensitivities onto the design variables (Hicks-Henne bump amplitudes), computing the optimization gradient
+- SU2_DEF (Mesh Deformation): Move the mesh in the direction that reduces the objective, using the design variable updates from SU2_DOT
 The deformed mesh becomes the starting point for the next iteration, and the loop continues until the objective function stops improving.
 # What This Enables
 Automated drag reduction: Minimize wave drag by weakening or relocating shock waves
@@ -86,17 +61,16 @@ Lift-constrained optimization: Reduce drag while maintaining required lift
 Multi-point design: Optimize performance across multiple flight conditions
 Real-time progress tracking: Watch the airfoil evolve iteration by iteration with live Cp plots and deformation visualizations
 Implementation Status
-Currently available:
-✅ All four solvers (SU2_CFD, SU2_CFD_AD, SU2_DOT, SU2_DEF)
-✅ Individual execution and result inspection
-✅ Sensitivity visualization and deformation analysis
-Coming soon:
-🔄 Automated iteration loop with convergence monitoring
-🔄 Design variable update strategies (steepest descent, L-BFGS)
-🔄 Constraint handling (lift, moment, thickness)
-🔄 Iteration history plots showing objective evolution
-🔄 Side-by-side comparison of airfoil shapes across iterations
-Coming Soon
+# Currently available:
+- ✅ All four solvers (SU2_CFD, SU2_CFD_AD, SU2_DOT, SU2_DEF)
+- ✅ Individual execution and result inspection
+- ✅ Sensitivity visualization and deformation analysis
+# Coming soon:
+- 🔄 Automated iteration loop with convergence monitoring
+- 🔄 Design variable update strategies (steepest descent, L-BFGS)
+- 🔄 Constraint handling (lift, moment, thickness)
+- 🔄 Iteration history plots showing objective evolution
+- 🔄 Side-by-side comparison of airfoil shapes across iterations
 
 # Documentation Suite
 -WSL2 Setup Guide: Complete walkthrough for installing WSL2 on non-C: drives
