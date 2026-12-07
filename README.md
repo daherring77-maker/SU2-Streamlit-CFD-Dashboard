@@ -23,21 +23,13 @@ Running SU2 natively in WSL2 unlocks capabilities Windows can't match:
 - Build System: Meson-based compilation with full AD (Automatic Differentiation) support
 ## Discrete vs Continuous Adjoint
 The dashboard makes it easy to compare both approaches:
-Metric
-Continuous
-Discrete
-Convergence Rate
--4 to -6 in 10k iterations
--10+ in 10k iterations
-Mathematical Basis
-PDE adjoint equations
-Exact primal linearization
-Computational Cost
-Lower memory
-Higher memory (stores primal tape)
-Accuracy
-Good
-Excellent (machine-precision gradients)
+Metric	Continuous	Discrete
+Convergence Rate	-4 to -6 in 10k iterations	-10+ in 10k iterations
+Mathematical Basis	PDE adjoint equations	Exact primal linearization
+Computational Cost	Lower memory	Higher memory (stores primal tape)
+Accuracy	Good	Excellent (machine-precision gradients)
+<img width="837" height="146" alt="image" src="https://github.com/user-attachments/assets/8cff7028-2413-457d-ac6c-72d7f868e753" />
+
 Bottom line: Discrete adjoint converges faster and more accurately for RANS problems, making it the preferred choice for optimization workflows.
 # Physics Validation
 ![Shock_Wave](images/pressure-coeff-distr.png) Shock Wave at Mach 0.8
@@ -88,7 +80,15 @@ Implementation Status
 - Parallelization: OpenMPI
 - Build System: Meson + GCC
 Getting Started
-bash
+# Clone the repository
+git clone https://github.com/yourusername/su2-streamlit-cfd.git
+cd su2-streamlit-cfd
+
+# Run the setup script (installs dependencies)
+./scripts/setup.sh
+
+# Launch the dashboard
+./scripts/launch_su2.bat  # Windows
 
 123456789
 The app opens in your browser at http://localhost:8501. Select your airfoil, set flow conditions, and click "Run Full Workflow" — that's it.
