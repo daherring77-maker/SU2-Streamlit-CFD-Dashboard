@@ -98,6 +98,8 @@ cd su2-streamlit-cfd
 # Launch the dashboard
 ./scripts/launch_su2.bat  # Windows
 
-123456789
 The app opens in your browser at http://localhost:8501. Select your airfoil, set flow conditions, and click "Run Full Workflow" — that's it.
 Built for engineers who want professional CFD capabilities without the complexity.
+
+##A Note on the Development Process
+This project was built using a collaborative human-AI workflow. While the domain expertise, physics validation, and architectural decisions were driven entirely by the author, the AI assistant (Qwen) acted as an invaluable pair-programmer throughout the development cycle. Qwen provided critical guidance on Streamlit orchestration strategies, helped refactor complex SU2 configuration generators, and assisted in troubleshooting intricate WSL2, MPI, and Automatic Differentiation (AD) compilation issues. This hybrid approach significantly accelerated the development timeline, proving that combining deep engineering intuition with modern AI assistance is a highly effective way to build robust computational tools.
