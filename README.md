@@ -89,8 +89,8 @@ Implementation Status
 - Build System: Meson + GCC
 Getting Started
 # Clone the repository
-`git clone https://github.com/yourusername/su2-streamlit-cfd.git`
- `cd su2-streamlit-cfd`
+ git clone https://github.com/yourusername/su2-streamlit-cfd.git
+ cd su2-streamlit-cfd
 
 # Run the setup script (installs dependencies)
 ./scripts/setup.sh
