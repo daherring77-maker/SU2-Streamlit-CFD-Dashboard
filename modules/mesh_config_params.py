@@ -15,7 +15,7 @@ def generate_mesh_and_config_params():
     params = {
         "geometry_type": "Single Airfoil",
         "mesh_topology": "Unstructured (Circle/Box)",
-        "use_bl": False,
+        "use_bl": True,
         "mesh_airfoil_flag": "--naca",
         "airfoil_param": st.session_state.mesh_params["airfoil_param"],
         "log_mesh_type": "Circle",
