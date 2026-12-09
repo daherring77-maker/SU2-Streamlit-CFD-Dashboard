@@ -1,5 +1,4 @@
 
-```markdown
 # SU2 CFD Dashboard — Installation Guide
 
 ## 1. Introduction
