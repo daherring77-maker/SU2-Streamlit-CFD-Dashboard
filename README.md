@@ -1,6 +1,7 @@
 # What It Does
 Turns SU2's powerful but command-line-only CFD solvers into an intuitive web-based application. Design airfoils, run simulations, analyze sensitivities, and deform meshes — all from your browser.
 ![Shock_Wave](images/mach0.8_Pressure.png)
+Plot of pressure distribution from flow.vtu file using Paraview
 # Core Capabilities
 ## Four Solver Modes, One Interface
 - Direct (Primal): Solve transonic flow around airfoils with RANS/SA turbulence modeling
@@ -65,17 +66,16 @@ Implementation Status
 - ✅ All four solvers (SU2_CFD, SU2_CFD_AD, SU2_DOT, SU2_DEF)
 - ✅ Individual execution and result inspection
 - ✅ Sensitivity visualization and deformation analysis
+# Documentation Suite
+- WSL2 Setup Guide: Complete walkthrough for installing WSL2 on non-C: drives
+- Python/Streamlit Environment: Step-by-step virtual environment setup
+- SU2 Compilation: Meson, Ninja + GCC build instructions with MPI and AD support
 # Coming soon:
 - 🔄 Automated iteration loop with convergence monitoring
 - 🔄 Design variable update strategies (steepest descent, L-BFGS)
 - 🔄 Constraint handling (lift, moment, thickness)
 - 🔄 Iteration history plots showing objective evolution
 - 🔄 Side-by-side comparison of airfoil shapes across iterations
-
-# Documentation Suite
-- WSL2 Setup Guide: Complete walkthrough for installing WSL2 on non-C: drives
-- Python/Streamlit Environment: Step-by-step virtual environment setup
-- SU2 Compilation: Meson + GCC build instructions with MPI and AD support
 # Advanced Features
 - Gradient-based optimization loop (automated shape improvement)
 - Multi-objective optimization (drag minimization with lift constraints)
