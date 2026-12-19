@@ -371,13 +371,7 @@ def su2_config_dialog():
             if st.form_submit_button("Apply continuous parameters", type="primary"):
                 cfg.update(
                     {
-                        "CONT_ITER": str(cont_iter),
-                        "OBJECTIVE_FUNCTION": cont_objective,
-                    }
-                )
-                st.session_state.su2_config["continuous"].update(
-                    {
-                        "CONT_ITER": str(cont_iter),
+                        "ITER": str(cont_iter),
                         "OBJECTIVE_FUNCTION": cont_objective,
                     }
                 )
